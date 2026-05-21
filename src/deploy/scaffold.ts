@@ -1035,7 +1035,7 @@ function buildMcpServerScaffoldFiles(
     },
     dependencies: {
       '@a0n/edgework-sdk': 'workspace:*',
-      '@affectively/mcp-framework': 'workspace:*',
+      '@a0n/mcp-framework': 'workspace:*',
       zod: '^3.23.0',
     },
     devDependencies: {
@@ -1058,12 +1058,12 @@ function buildMcpServerScaffoldFiles(
     include: ['src/**/*'],
   };
 
-  const indexTs = `import { Server } from '@affectively/mcp-framework/server';
-import { StdioServerTransport } from '@affectively/mcp-framework/transport';
+  const indexTs = `import { Server } from '@a0n/mcp-framework/server';
+import { StdioServerTransport } from '@a0n/mcp-framework/transport';
 import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
-} from '@affectively/mcp-framework/types';
+} from '@a0n/mcp-framework/types';
 
 const server = new Server(
   {

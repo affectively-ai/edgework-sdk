@@ -169,7 +169,7 @@ function configureQualityCommand(command: Command): void {
     .option('--api-key <key>', 'API key')
     .option('--json', 'Output machine-readable JSON report')
     .option('--no-strict', 'Do not exit non-zero when issues are found')
-    .action(async (opts) => {
+    .action(async (opts: any) => {
       try {
         const source = (opts.source || 'workspace') as
           | 'workspace'
@@ -256,7 +256,7 @@ function registerLegacyTopLevelCommands(program: Command): void {
     .option('--process-url <url>', 'Explicit process URL override')
     .option('--timeout <ms>', 'Request timeout in ms', '10000')
     .option('--api-key <key>', 'API key')
-    .action(async (processName: string, opts) => {
+    .action(async (processName: string, opts: any) => {
       try {
         const timeoutMs = Number.parseInt(String(opts.timeout), 10);
         const result = await smokeTestSite(processName, {
@@ -289,7 +289,7 @@ function registerLegacyTopLevelCommands(program: Command): void {
     .description('Get process status')
     .option('--gateway <url>', 'Gateway URL', resolveGateway())
     .option('--api-key <key>', 'API key')
-    .action(async (cid: string, opts) => {
+    .action(async (cid: string, opts: any) => {
       try {
         const status = await getStatus(cid, {
           gatewayUrl: opts.gateway,
@@ -320,7 +320,7 @@ function registerLegacyTopLevelCommands(program: Command): void {
     .description('Hibernate a running process')
     .option('--gateway <url>', 'Gateway URL', resolveGateway())
     .option('--api-key <key>', 'API key')
-    .action(async (cid: string, opts) => {
+    .action(async (cid: string, opts: any) => {
       try {
         const result = await stop(cid, {
           gatewayUrl: opts.gateway,
@@ -340,7 +340,7 @@ function registerLegacyTopLevelCommands(program: Command): void {
     .description('Wake a hibernated process')
     .option('--gateway <url>', 'Gateway URL', resolveGateway())
     .option('--api-key <key>', 'API key')
-    .action(async (cid: string, opts) => {
+    .action(async (cid: string, opts: any) => {
       try {
         const result = await start(cid, {
           gatewayUrl: opts.gateway,
@@ -363,7 +363,7 @@ function registerLegacyTopLevelCommands(program: Command): void {
     .requiredOption('--to <tier>', 'Target tier (browser|peer|edge)')
     .option('--gateway <url>', 'Gateway URL', resolveGateway())
     .option('--api-key <key>', 'API key')
-    .action(async (cid: string, opts) => {
+    .action(async (cid: string, opts: any) => {
       const validTiers = ['browser', 'peer', 'edge'] as const;
       if (!validTiers.includes(opts.to)) {
         console.error(
@@ -397,7 +397,7 @@ function registerLegacyTopLevelCommands(program: Command): void {
     .option('--level <level>', 'Filter by level (info|warn|error|debug)')
     .option('--gateway <url>', 'Gateway URL', resolveGateway())
     .option('--api-key <key>', 'API key')
-    .action(async (cid: string, opts) => {
+    .action(async (cid: string, opts: any) => {
       try {
         const result = await logs(cid, {
           gatewayUrl: opts.gateway,
@@ -429,7 +429,7 @@ function registerLegacyTopLevelCommands(program: Command): void {
     .description('View process metrics')
     .option('--gateway <url>', 'Gateway URL', resolveGateway())
     .option('--api-key <key>', 'API key')
-    .action(async (cid: string, opts) => {
+    .action(async (cid: string, opts: any) => {
       try {
         const result = await metrics(cid, {
           gatewayUrl: opts.gateway,
@@ -461,7 +461,7 @@ function registerLegacyTopLevelCommands(program: Command): void {
     .option('--owner <did>', 'Filter by owner DID')
     .option('--gateway <url>', 'Gateway URL', resolveGateway())
     .option('--api-key <key>', 'API key')
-    .action(async (opts) => {
+    .action(async (opts: any) => {
       try {
         const result = await list({
           gatewayUrl: opts.gateway,
@@ -504,7 +504,7 @@ function registerLegacyTopLevelCommands(program: Command): void {
     .option('--path <path>', 'App path to fetch', '/')
     .option('--gateway <url>', 'Gateway URL', resolveGateway())
     .option('--api-key <key>', 'API key')
-    .action(async (cid: string, opts) => {
+    .action(async (cid: string, opts: any) => {
       try {
         const response = await fetchAppByCid(cid, {
           gatewayUrl: opts.gateway,
@@ -532,7 +532,7 @@ function registerLegacyTopLevelCommands(program: Command): void {
     .requiredOption('--from <dir>', 'Directory containing seed files')
     .option('--gateway <url>', 'Gateway URL', resolveGateway())
     .option('--api-key <key>', 'API key')
-    .action(async (name: string, opts) => {
+    .action(async (name: string, opts: any) => {
       try {
         await seed({
           name,
@@ -569,7 +569,7 @@ function registerLegacyTopLevelCommands(program: Command): void {
     .option('--endpoint <url>', 'Container API base URL', resolveGateway())
     .option('--ucan <token>', 'UCAN bearer token')
     .option('--api-key <key>', 'API key')
-    .action(async (containerId: string, opts) => {
+    .action(async (containerId: string, opts: any) => {
       try {
         const sourceType = String(opts.source || 'local-import') as
           | 'local-import'
@@ -625,7 +625,7 @@ function registerLegacyTopLevelCommands(program: Command): void {
     .option('--endpoint <url>', 'Container API base URL', resolveGateway())
     .option('--ucan <token>', 'UCAN bearer token')
     .option('--api-key <key>', 'API key')
-    .action(async (containerId: string, opts) => {
+    .action(async (containerId: string, opts: any) => {
       try {
         const snapshot = await snapshotContainerWorkspace({
           containerId,
@@ -669,7 +669,7 @@ export function registerDeployCommands(
     .option('--no-smoketest', 'Skip site smoke test after deployment')
     .option('--smoketest-timeout <ms>', 'Smoke test timeout (ms)', '10000')
     .option('--api-key <key>', 'API key for authentication')
-    .action(async (dir: string | undefined, opts) => {
+    .action(async (dir: string | undefined, opts: any) => {
       try {
         await runDirectDeploy(dir, opts);
       } catch (err) {
@@ -708,7 +708,7 @@ export function registerDeployCommands(
     )
     .option('--api-key <key>', 'API key for auth')
     .option('--no-quality', 'Skip strict scaffold quality baseline checks')
-    .action(async (template: string, targetDir: string, opts) => {
+    .action(async (template: string, targetDir: string, opts: any) => {
       if (template !== 'aeon-foundation' && template !== 'mcp-server') {
         console.error(
           `Unsupported scaffold template: ${template}. Supported templates: aeon-foundation, mcp-server.`
@@ -779,7 +779,7 @@ export function registerDeployCommands(
     .option('--env-template-only', 'Only write env template and clone manifest')
     .option('--gateway <url>', 'Gateway URL', resolveGateway())
     .option('--api-key <key>', 'API key for auth')
-    .action(async (source: string, targetDir: string, opts) => {
+    .action(async (source: string, targetDir: string, opts: any) => {
       try {
         const result = await cloneDeploymentToDirectory({
           source,
@@ -889,7 +889,7 @@ export function registerDeployCommands(
       )
       .option('--gateway <url>', 'Gateway URL', resolveGateway())
       .option('--api-key <key>', 'API key for auth')
-      .action(async (source: string, targetDir: string, opts) => {
+      .action(async (source: string, targetDir: string, opts: any) => {
         try {
           const result = await cloneDeploymentToDirectory({
             source,

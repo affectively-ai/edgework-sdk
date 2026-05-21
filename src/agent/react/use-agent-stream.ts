@@ -4,7 +4,7 @@
  * React hook for streaming agent events with real-time updates.
  */
 
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef } from '@a0n/raect';
 import type { EADKAgent, RunConfig, RunEvent, RunResult } from '../core/types';
 
 export interface UseAgentStreamOptions {

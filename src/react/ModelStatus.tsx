@@ -4,7 +4,7 @@
  * Shows download progress, model readiness, and inference stats.
  */
 
-import React from 'react';
+import React from '@a0n/raect';
 
 export interface ModelStatusProps {
   /** Model identifier */

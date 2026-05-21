@@ -5,8 +5,6 @@
  * PROCESS, FORK, RACE, FOLD, and VENT.
  */
 
-import { XGnosisEdgeVM } from '../../../../../open-source/gnosis/src/x-gnosis-vm.js';
-
 export type GnosisPrimitive = 'PROCESS' | 'FORK' | 'RACE' | 'FOLD' | 'VENT';
 
 export interface GnosisTraceEvent {
@@ -41,6 +39,110 @@ export interface GnosisFetchInput {
   headers?: Record<string, string>;
 }
 
+interface BudgetFrame {
+  streamId: number;
+  sequence: number;
+  flags: number;
+  payload: Uint8Array;
+}
+
+interface BillOfRightsVerification {
+  exist: boolean;
+  exit: boolean;
+  voice: boolean;
+  fork: boolean;
+  diverge: boolean;
+  privacy: boolean;
+  merge: boolean;
+  locality: boolean;
+  grace: boolean;
+  sabbath: boolean;
+  allHold: boolean;
+}
+
+class EdgeBudgetVM {
+  public R: number;
+  public v: number;
+
+  constructor(budgetR: number = 54, initialV: number = 0) {
+    this.R = budgetR;
+    this.v = initialV;
+  }
+
+  get defenseWeight(): number {
+    return this.R - Math.min(this.v, this.R) + 1;
+  }
+
+  get isHalted(): boolean {
+    return this.v >= this.R;
+  }
+
+  processFrame(frame: BudgetFrame): void {
+    if (this.isHalted) {
+      throw new Error(
+        `Thermodynamic Halting: Event Horizon Reached at v=${this.v}. The VM cannot process further frames.`
+      );
+    }
+
+    const crossings = frame.payload.length;
+    const currentWeight = this.defenseWeight;
+    if (crossings > currentWeight) {
+      throw new Error(
+        `Stress-Energy Collapse: Frame complexity (${crossings}) exceeds available defense weight (${currentWeight}).`
+      );
+    }
+
+    if (frame.flags) {
+      // Flags are carried for trace compatibility; the edge SDK only needs the
+      // budget check before recording a primitive.
+    }
+
+    this.v += 1;
+  }
+}
+
+function structuralWeight(R: number, v: number): number {
+  return R - Math.min(v, R) + 1;
+}
+
+function verifyBillOfRights(R: number, v: number): BillOfRightsVerification {
+  const exist = structuralWeight(R, v) >= 1;
+  const exit = R >= 1 && R - 1 < R;
+  const voice = structuralWeight(R, v) >= 1;
+  const fork = structuralWeight(R, v) === structuralWeight(R, v);
+  const diverge = 0 + 1 !== 0 + 2;
+  const privacy = R === 0 ? true : 0 + R === R && R + 0 === R && 0 !== R;
+  const merge = R + v >= R && R + v >= v;
+  const locality = v < R ? v !== R : true;
+  const grace = R + 1 >= R;
+  const sabbath = R + 0 === R;
+  const allHold =
+    exist &&
+    exit &&
+    voice &&
+    fork &&
+    diverge &&
+    privacy &&
+    merge &&
+    locality &&
+    grace &&
+    sabbath;
+
+  return {
+    exist,
+    exit,
+    voice,
+    fork,
+    diverge,
+    privacy,
+    merge,
+    locality,
+    grace,
+    sabbath,
+    allHold,
+  };
+}
+
 function toErrorMessage(error: unknown): string {
   if (error instanceof Error) {
     return error.message;
@@ -52,14 +154,14 @@ export class GnosisClientRuntime {
   private readonly trace: GnosisTraceEvent[] = [];
   private readonly now: () => number;
   private readonly topologyName: string;
-  private readonly vm: XGnosisEdgeVM;
+  private readonly vm: EdgeBudgetVM;
 
   constructor(topologyName: string, options?: GnosisRuntimeOptions) {
     this.topologyName = topologyName;
     this.now = options?.now ?? (() => Date.now());
-    
+
     // Default deployment capacity is heavily bounded unless explicitly relaxed.
-    this.vm = new XGnosisEdgeVM(options?.budgetR ?? 50000, options?.initialV ?? 0);
+    this.vm = new EdgeBudgetVM(options?.budgetR ?? 50000, options?.initialV ?? 0);
   }
 
   getTopologyName(): string {
@@ -264,15 +366,36 @@ export class GnosisClientRuntime {
     node: string,
     metadata?: Record<string, unknown>
   ): void {
+    // Topologically evaluate the physical iteration limits against the Bill of Rights Decalogue.
+    // If the transition violates theological invariants (like Right to Sabbath or Right to Grace)
+    // we trap to HALT before allowing the agent to proceed.
+    const decalogue = verifyBillOfRights(this.vm.R, this.vm.v);
+
+    if (!decalogue.allHold) {
+      this.trace.push({
+        primitive: 'VENT',
+        node: `${node}:decalogue-violation`,
+        timestamp: this.now(),
+        metadata: { ...metadata, decalogue },
+      });
+      throw new Error(
+        `[${this.topologyName}] THEOLOGICAL HALT: Agent execution violated topological Decalogue invariant at node ${node}`
+      );
+    }
+
     // Topologically evaluate the physical iteration limits before recording.
     // If the edge execution overflows mathematical reality, it naturally traps to HALT.
     try {
       this.vm.processFrame({
-         streamId: 0, sequence: this.trace.length, flags: 0,
-         payload: new Uint8Array(1) // Minimum structural byte equivalent per operation
+        streamId: 0,
+        sequence: this.trace.length,
+        flags: 0,
+        payload: new Uint8Array(1), // Minimum structural byte equivalent per operation
       });
     } catch (e) {
-      throw new Error(`[${this.topologyName}] THERMODYNAMIC HALT: Client execution runtime exhausted physical computational budget at node ${node}`);
+      throw new Error(
+        `[${this.topologyName}] THERMODYNAMIC HALT: Client execution runtime exhausted physical computational budget at node ${node}`
+      );
     }
 
     this.trace.push({

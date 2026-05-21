@@ -15,6 +15,19 @@ const BoundarySnapshotSchema = z
   })
   .strict();
 
+interface BoundarySnapshot {
+  position: number;
+  rejections: Array<[number, number]>;
+  totalRejections: number;
+}
+
+interface TwinBundleRejectionRecord {
+  prompt: string;
+  rejectedResponses: string[];
+  rejectionCounts: number[];
+  totalRounds: number;
+}
+
 const RejectionRecordSchema = z
   .object({
     prompt: z.string().min(1),
@@ -24,7 +37,7 @@ const RejectionRecordSchema = z
     metadata: z.record(z.string(), z.unknown()).optional(),
   })
   .strict()
-  .superRefine((record, ctx) => {
+  .superRefine((record: TwinBundleRejectionRecord, ctx: { addIssue: (issue: unknown) => void }) => {
     if (record.rejectedResponses.length !== record.rejectionCounts.length) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
@@ -128,7 +141,7 @@ export function materializeTwinBundleTrainerState(
   return {
     rejections: bundle.echolocation.globalBoundary.rejections,
     totalRounds: bundle.echolocation.globalBoundary.totalRejections,
-    positionBoundaries: bundle.echolocation.positionBoundaries.map((boundary) => ({
+    positionBoundaries: bundle.echolocation.positionBoundaries.map((boundary: BoundarySnapshot) => ({
       position: boundary.position,
       rejections: boundary.rejections,
       totalRejections: boundary.totalRejections,
@@ -149,8 +162,8 @@ export async function materializeTwinBundleAdapter(
   const trainerState = materializeTwinBundleTrainerState(bundle);
   const adapterId = `${modelId}:${bundle.subject.id}:${modality}:buleyean`;
   const trainingLogSeeds = await Promise.all(
-    bundle.echolocation.rejectionRecords.flatMap((record) =>
-      record.rejectedResponses.map(async (response, index) => ({
+    bundle.echolocation.rejectionRecords.flatMap((record: TwinBundleRejectionRecord) =>
+      record.rejectedResponses.map(async (response: string, index: number) => ({
         adapterId,
         messageHash: await sha256Hex(
           `${record.prompt}:${response}:${record.rejectionCounts[index] ?? 1}`

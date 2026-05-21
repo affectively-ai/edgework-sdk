@@ -104,6 +104,7 @@ export type { BuleyeanTrainerConfig } from './compute/buleyean';
 export * as Buleyean from './compute/buleyean';
 
 export * as Auth from './auth';
+export * as PredictionMarkets from './prediction-markets';
 
 // Export Gateway Client
 export * as Gateway from './compute/gateway';

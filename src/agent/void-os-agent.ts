@@ -104,7 +104,7 @@ export const voidOsTools: Tool[] = [
   {
     name: 'void_negotiate',
     description:
-      "Weight-proportional voting between forks. Each fork's Buleyean weight IS its vote.",
+      "Weight-proportional voting between forks. Each fork's Buleyean weight maps to its vote.",
     inputSchema: z.object({
       forkIds: z.array(z.string()),
       proposal: z.unknown(),
@@ -124,7 +124,7 @@ export const voidOsTools: Tool[] = [
   },
   {
     name: 'void_vote',
-    description: 'Cast a vote on a proposal. Weight IS voice.',
+    description: 'Cast a vote on a proposal. Weight maps to voice.',
     inputSchema: z.object({
       proposalId: z.string(),
       voterId: z.string(),

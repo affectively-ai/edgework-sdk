@@ -11,7 +11,7 @@ import React, {
   useState,
   useCallback,
   useMemo,
-} from 'react';
+} from '@a0n/raect';
 import type { Edgework } from '../index';
 import type { GenerateResult, ChatMessage, DownloadProgress } from '../types';
 

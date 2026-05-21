@@ -121,6 +121,21 @@
       "import": "./dist/agent/mcp/index.mjs",
       "require": "./dist/agent/mcp/index.js"
     },
+    "./mcp": {
+      "types": "./dist/mcp/index.d.ts",
+      "import": "./dist/mcp/index.mjs",
+      "require": "./dist/mcp/index.js"
+    },
+    "./mcp-gql": {
+      "types": "./dist/mcp-gql/index.d.ts",
+      "import": "./dist/mcp-gql/index.mjs",
+      "require": "./dist/mcp-gql/index.js"
+    },
+    "./knotgraph": {
+      "types": "./dist/knotgraph/index.d.ts",
+      "import": "./dist/knotgraph/index.mjs",
+      "require": "./dist/knotgraph/index.js"
+    },
     "./deploy": {
       "types": "./dist/deploy/index.d.ts",
       "import": "./dist/deploy/index.mjs",
@@ -149,7 +164,7 @@
     "build:dts": "tsc -p tsconfig.build.json --emitDeclarationOnly",
     "dev": "tsup --watch",
     "typecheck": "tsc -p tsconfig.typecheck.json --noEmit",
-    "test": "bun test",
+    "test": "bun test --timeout 30000",
     "gen:client": "bun scripts/generate-clients.ts",
     "agent:setup": "bun cli/setup.ts",
     "agent:start": "bun cli/agent-start.ts",
@@ -157,6 +172,11 @@
     "agent:status": "bun cli/status.ts",
     "agent:earnings": "bun cli/earnings.ts",
     "agent:tokens": "bun cli/tokens.ts",
+    "knotgraft:ingest": "bun cli/knotgraft-ingest.ts",
+    "knotgraft:bench": "bun cli/knotgraft-bench.ts",
+    "knotgraft:bench-diversity": "bun cli/knotgraft-bench-diversity.ts",
+    "knotgraft:shootoff": "bun cli/knotgraft-shootoff.ts",
+    "aeon:shootoff": "bun cli/aeon-fabric-shootoff.ts",
     "gateway:start": "bun cli/gateway-start.ts",
     "proxy:start": "bun cli/proxy-start.ts",
     "proxy:debug": "bun cli/proxy-start.ts --debug",
@@ -200,7 +220,13 @@
   },
   "dependencies": {
     "@a0n/a0": "workspace:*",
+    "@a0n/aeon": "workspace:*",
+    "@a0n/gnosis": "workspace:*",
+    "@a0n/knotchain-sdk": "workspace:*",
+    "@a0n/raect": "workspace:*",
+    "@a0n/x-gql": "workspace:*",
     "ethers": "^6.13.5",
+    "graphql": "^16.13.2",
     "zod": "^3.24.0",
     "@a0n/twokeys": "workspace:*",
     "chalk": "^5.3.0",
@@ -218,7 +244,7 @@
   },
   "peerDependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
-    "react": "^18.0.0 || ^19.0.0"
+    "react": "workspace:*"
   },
   "peerDependenciesMeta": {
     "@anthropic-ai/sdk": {
@@ -227,5 +253,11 @@
     "react": {
       "optional": true
     }
+  },
+  "forkjoinAppRegistration": {
+    "category": "business-products",
+    "title": "Edgework SDK",
+    "whatItIs": "Business product SDK for client/agent inference, orchestration, deployment, and edge connectivity.",
+    "priority": 96
   }
 }

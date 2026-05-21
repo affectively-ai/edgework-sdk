@@ -4,7 +4,7 @@
  * React context provider for sharing agent configuration across components.
  */
 
-import React, { createContext, useContext, useMemo } from 'react';
+import React, { createContext, useContext, useMemo } from '@a0n/raect';
 import type { EADKAgent, RunConfig } from '../core/types';
 
 export interface AgentContextValue {

@@ -7,7 +7,7 @@
 
 /**
  * A single rejection record: a prompt and its rejected responses.
- * No "chosen" column. The complement distribution IS the target.
+ * No "chosen" column. The complement distribution maps to the target.
  */
 export interface RejectionRecord {
   prompt: string;

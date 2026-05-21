@@ -10,7 +10,7 @@
  * - useInferenceMetrics - Performance metrics hook
  */
 
-import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo } from '@a0n/raect';
 
 // Import types (actual implementations would come from the distributed modules)
 import type { RouteDecision, RoutingStrategy } from './model-router';

@@ -4,7 +4,7 @@
  * Collects user feedback for RLHF training of local models.
  */
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback } from '@a0n/raect';
 
 export interface FeedbackButtonProps {
   /** Unique identifier for the message being rated */

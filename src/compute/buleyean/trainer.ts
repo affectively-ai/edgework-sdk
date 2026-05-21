@@ -5,7 +5,7 @@
  *   w_i = R - min(v_i, R) + 1
  *
  * No reward model. No chosen examples. Negative feedback records rejections.
- * The complement distribution IS the training target.
+ * The complement distribution maps to the training target.
  *
  * Integrates with edgework storage for persistence and statistical
  * teleportation for privacy-preserving federated sync.
@@ -154,7 +154,7 @@ export class BuleyeanTrainer {
 
   /**
    * Record feedback. Negative feedback (-1) records a rejection.
-   * Positive feedback (+1) is a no-op (the absence of rejection IS the signal).
+   * Positive feedback (+1) is a no-op (the absence of rejection maps to the signal).
    */
   async recordFeedback(feedback: RLHFFeedback): Promise<void> {
     this.pendingFeedback.push(feedback);

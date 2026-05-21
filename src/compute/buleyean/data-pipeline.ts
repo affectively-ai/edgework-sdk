@@ -9,7 +9,7 @@ import type { RejectionRecord, DPORecord, ConversionResult } from './types';
 
 /**
  * Convert DPO preference pairs to Buleyean rejection records.
- * Discards "chosen" -- the complement distribution IS the target.
+ * Discards "chosen" -- the complement distribution maps to the target.
  */
 export function convertDPOToRejections(
   dpoRecords: DPORecord[]

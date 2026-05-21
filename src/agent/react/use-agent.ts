@@ -4,7 +4,7 @@
  * React hook for running agents with state management.
  */
 
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef } from '@a0n/raect';
 import type { EADKAgent, RunConfig, RunResult, RunEvent } from '../core/types';
 
 export interface UseAgentOptions {

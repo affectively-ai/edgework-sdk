@@ -15,14 +15,18 @@
     "rootDir": "src",
     "baseUrl": ".",
     "paths": {
+      "@a0n/auth": ["../../open-source/auth/src/index.ts"],
+      "@a0n/gnosis": ["../../open-source/gnosis/src/lib.ts"],
+      "@a0n/gnosis/*": ["../../open-source/gnosis/src/*"],
       "@emotions-app/shared-ui/*": ["../../shared-ui/*"],
       "@emotions-app/shared-utils/*": ["../../shared-utils/*"]
     },
     "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "noEmit": false,
-    "types": ["bun-types", "@webgpu/types"]
+    "types": ["bun-types"]
   },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["src/**/*", "../../types/webgpu.d.ts"],
+  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/__tests__/**"]
 }

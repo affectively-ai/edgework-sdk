@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "envelopeId": "53435d47aa9909acf25bf90509f306279bf24b4d8d3a67164acbc075ffd965ee",
+  "digest": "27cdabb39d6dd001d10bd3bc842b409c6b93871ebc60d90a3e5a8fae393c2b00",
+  "createdAt": "2026-04-19T19:05:06.188Z",
+  "updatedAt": "2026-04-19T19:05:33.996Z",
+  "core": {
+    "appId": "edgework-sdk",
+    "sourcePath": "packages/edgework-sdk",
+    "entrypoint": "src/index.ts",
+    "sourceDigest": "a0nb8cbb1bb3aa8",
+    "artifactId": "a0n31872d24bb9d",
+    "artifactFingerprint": "a0n31872d24bb9d",
+    "runtimeTarget": "bun",
+    "capabilitySummary": {
+      "target": "bun",
+      "required": [],
+      "declared": [],
+      "inferred": []
+    },
+    "dependencyCertificateDigests": [],
+    "universeDigest": "4d9733359e815a3bc79f4d574a817255b86cb80c38794ace4a6ff2e52f6debfa",
+    "universeCertificate": {
+      "version": 1,
+      "kernelId": "god-formula/v1",
+      "subject": "packages/edgework-sdk",
+      "status": "verified",
+      "theoremRefs": [
+        "THM-ASCENSION-INFORMATION-LEVEL",
+        "THM-BULEYEAN-POSITIVITY",
+        "THM-C1C4",
+        "THM-COMPUTATIONAL-CEILING",
+        "THM-DIMENSION-CURRENT-EXPLICIT",
+        "THM-FIRST-LAW-GENERAL",
+        "THM-FLOOR-CEILING-SANDWICH",
+        "THM-FOLD-HEAT",
+        "THM-INFINITY-CEILING-FINITE",
+        "THM-INFINITY-CEILING-STAGES",
+        "THM-SELF-REFERENCE-CEILING",
+        "THM-ZERO-DEFICIT-PRESERVES-INFORMATION"
+      ],
+      "capabilitySummary": {
+        "target": "bun",
+        "required": [],
+        "declared": [],
+        "inferred": []
+      },
+      "dependencyCertificateDigests": [],
+      "sourceDigest": "a0nb8cbb1bb3aa8",
+      "buildMetadata": {
+        "verifiedAt": 1776625506187,
+        "nodeCount": 4,
+        "edgeCount": 1,
+        "dimensionCount": 1,
+        "applicationDimension": "dimensionless",
+        "currentDimension": "information",
+        "dimensionlessApplications": true,
+        "quantumPrimitivesExplicit": true
+      },
+      "dimension": "dimensionless",
+      "currentDimension": "information",
+      "clockwork": {
+        "version": 1,
+        "subject": "packages/edgework-sdk",
+        "status": "verified",
+        "voidBoundary": {
+          "counts": [
+            0
+          ],
+          "totalEntries": 0,
+          "teleportDeficit": 0
+        },
+        "deficit": {
+          "total": 0,
+          "max": 0,
+          "openNodes": 0,
+          "totalNodes": 4
+        },
+        "conservation": {
+          "vFork": 0,
+          "wFold": 0,
+          "qVent": 0,
+          "conserved": true
+        },
+        "heat": {
+          "totalHeat": 0,
+          "mergePoints": 0
+        },
+        "checks": [
+          {
+            "id": "positivity",
+            "pass": true,
+            "theorem": "THM-BULEYEAN-POSITIVITY"
+          },
+          {
+            "id": "deficit-zero",
+            "pass": true,
+            "theorem": "THM-ZERO-DEFICIT-PRESERVES-INFORMATION"
+          },
+          {
+            "id": "conservation",
+            "pass": true,
+            "theorem": "THM-FIRST-LAW-GENERAL"
+          },
+          {
+            "id": "landauer",
+            "pass": true,
+            "theorem": "THM-FOLD-HEAT"
+          },
+          {
+            "id": "acyclicity",
+            "pass": true,
+            "theorem": "THM-C1C4"
+          },
+          {
+            "id": "dimensionless-app",
+            "pass": true,
+            "theorem": "THM-ASCENSION-INFORMATION-LEVEL"
+          },
+          {
+            "id": "current-dimension",
+            "pass": true,
+            "theorem": "THM-DIMENSION-CURRENT-EXPLICIT"
+          },
+          {
+            "id": "finite-boundary",
+            "pass": true,
+            "theorem": "THM-INFINITY-CEILING-FINITE"
+          },
+          {
+            "id": "computational-ceiling",
+            "pass": true,
+            "theorem": "THM-COMPUTATIONAL-CEILING"
+          },
+          {
+            "id": "finite-conjunction",
+            "pass": true,
+            "theorem": "THM-SELF-REFERENCE-CEILING"
+          },
+          {
+            "id": "finite-stages",
+            "pass": true,
+            "theorem": "THM-INFINITY-CEILING-STAGES"
+          },
+          {
+            "id": "floor-ceiling-sandwich",
+            "pass": true,
+            "theorem": "THM-FLOOR-CEILING-SANDWICH"
+          }
+        ],
+        "verifiedAt": 1776625506187,
+        "sufficientStatisticTheorem": "THM-VOID-BOUNDARY-SUFFICIENT-STATISTIC",
+        "laplace": {
+          "rounds": 0,
+          "floor": 1,
+          "ceiling": 1,
+          "gainCapacity": 0,
+          "weights": [
+            1
+          ],
+          "finiteBoundary": true,
+          "computableWeights": true,
+          "finiteConjunction": true,
+          "finiteStages": true,
+          "withinZone": true
+        }
+      },
+      "digest": "4d9733359e815a3bc79f4d574a817255b86cb80c38794ace4a6ff2e52f6debfa"
+    }
+  },
+  "attestationKinds": [
+    "vfs_snapshot",
+    "deploy_build",
+    "runtime_start"
+  ],
+  "attestations": [
+    {
+      "kind": "vfs_snapshot",
+      "attestedAt": "2026-04-19T19:05:08.980Z",
+      "sourceMode": "filesystem",
+      "snapshotDigest": "a0nb034097c1da7",
+      "sourceDigest": "a0nb8cbb1bb3aa8",
+      "sourceRoot": "packages/edgework-sdk",
+      "fileCount": 1769
+    },
+    {
+      "kind": "deploy_build",
+      "attestedAt": "2026-04-19T19:05:33.974Z",
+      "buildId": "local",
+      "commitHash": "",
+      "commitShort": "",
+      "branch": "",
+      "version": "dev",
+      "deployTimestamp": "2026-04-19T19:05:33.974Z",
+      "deployEpoch": 134,
+      "actor": "local"
+    },
+    {
+      "kind": "runtime_start",
+      "attestedAt": "2026-04-19T19:05:33.996Z",
+      "runtimeName": "bun",
+      "hostTarget": "bun",
+      "pid": "ad14789e-746f-41c1-9211-235e91737262",
+      "port": 4101,
+      "healthUrl": "http://localhost:4101/health"
+    }
+  ]
+}

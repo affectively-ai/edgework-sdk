@@ -4,7 +4,13 @@
     "noEmit": true,
     "rootDir": "../..",
     "paths": {
+      "@a0n/auth": ["src/typecheck-shims.d.ts"],
+      "@a0n/gnosis": ["src/typecheck-shims.d.ts"],
+      "@a0n/gnosis/*": ["src/typecheck-shims.d.ts"],
+      "@a0n/x-gql": ["src/typecheck-shims.d.ts"],
+      "@a0n/cli-kernel": ["src/typecheck-shims.d.ts"],
       "@emotions-app/shared-ui/*": ["../../shared-ui/*"],
+      "@emotions-app/shared-utils/*": ["../../shared-utils/*"],
       "@emotions-app/shared-utils/edge/forgo-logs-types": [
         "../../shared-utils/src/edge/forgo-logs-types.ts"
       ]
@@ -16,5 +22,11 @@
     "../../shared-ui/src/types/agent-website.ts",
     "../../shared-utils/src/edge/forgo-logs-types.ts"
   ],
-  "exclude": ["node_modules", "dist", "../../shared-ui/types/**/*.test.ts"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "**/__tests__/**",
+    "../../shared-ui/types/**/*.test.ts"
+  ]
 }

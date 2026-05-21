@@ -4,7 +4,7 @@
  * Provides a more detailed feedback interface with categories and comments.
  */
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback } from '@a0n/raect';
 
 export interface FeedbackPanelProps {
   /** Unique identifier for the message being rated */
@@ -244,7 +244,7 @@ export function FeedbackPanel({
             </label>
             <textarea
               value={comment}
-              onChange={(e) => setComment(e.target.value)}
+              onChange={(e: { target: { value: string } }) => setComment(e.target.value)}
               placeholder="Tell us more..."
               aria-label="Additional feedback comments"
               className="w-full p-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
